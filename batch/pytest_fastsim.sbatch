@@ -6,7 +6,8 @@
 #
 # Site settings come from the environment (batch/site.env.example), the account and the request from the command line:
 #   source site.env
-#   sbatch -A "$CRVDESIGN_ACCOUNT" -p standard -c 1 --mem=8G -t 0:30:00 batch/pytest_fastsim.sbatch [pytest args]
+#   sbatch -A "$CRVDESIGN_ACCOUNT" -p standard -c 1 --mem=2G -t 0:05:00 batch/pytest_fastsim.sbatch [pytest args]
+# Measured 2026-12-10 (all six studies, both precisions, 129 tests each): elapsed 58 s, MaxRSS 1.0 GB on 1 core.
 # CPU only (JAX_PLATFORMS=cpu); with a GPU request (--gres=gpu:1) set PLATFORM=cuda.
 set -u
 : "${CRVDESIGN_SIF:?path of the mu2e-fastsim apptainer image}"

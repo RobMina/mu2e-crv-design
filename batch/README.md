@@ -6,7 +6,7 @@ which git ignores) and the resource request from the `sbatch` command line.
 
 | Script | What it runs | Suggested request |
 |---|---|---|
-| `pytest_fastsim.sbatch` | the whole test suite, `fastsim` tests included, in the mu2e-fastsim image, float64 then float32 | `-p standard -c 1 --mem=8G -t 0:30:00` |
+| `pytest_fastsim.sbatch` | the whole test suite, `fastsim` tests included, in the mu2e-fastsim image, float64 then float32 | `-p standard -c 1 --mem=2G -t 0:05:00` (measured: 58 s, 1.0 GB) |
 
 Size each request from a measured run of the same job before scaling it up; the study READMEs give the measured
 cost of their drivers.
