@@ -14,6 +14,18 @@ affordable. It holds the optimization side only:
 | study drivers and analyses: layer offset, per-layer offset patterns, granular modules, module design, reproductions of earlier offset studies, characterization of missed cosmics | |
 | result summaries | |
 
+## Layout
+
+```
+crvdesign/plotting/   figures shared by the studies (Pareto/density plot)
+crvdesign/studies/    one package per study family, each with a README.md
+tests/                unit tests (GitHub CI); tests marked `fastsim` need mu2e-fastsim and skip without it
+docs/                 one page per study: method, reproduction, summary statistics
+batch/                Slurm drivers; site settings from environment variables (batch/site.env.example)
+```
+
+Install with `pip install -e ".[test]"`; add the `fastsim` extra for the simulation side (docs/README.md).
+
 ## Status
 
 Being set up. The kit task and the study code move here from mu2e-fastsim and from local analysis scripts in
