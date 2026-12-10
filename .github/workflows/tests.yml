@@ -1,0 +1,37 @@
+# Unit tests on pull requests (any base branch) and on main. mu2e-fastsim is not installed here: tests marked
+# `fastsim` skip, and the job fails if crvfastsim is importable by accident (the skip path must stay exercised).
+# The fastsim tests run in the fastsim container on a GPU/CPU batch node (batch/README.md).
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  unit:
+    name: unit (python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: install
+        run: python -m pip install -e ".[test]"
+      - name: crvfastsim must be absent here
+        run: python -c "import crvdesign, sys; sys.exit(1 if crvdesign.have_crvfastsim() else 0)"
+      - name: pytest
+        env:
+          MPLBACKEND: Agg
+        run: python -m pytest -ra -q

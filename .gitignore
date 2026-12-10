@@ -11,3 +11,4 @@ dist/
 *.npz
 *.h5
 outputs/
+site.env

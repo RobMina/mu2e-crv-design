@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crvdesign"
+version = "0.1.0"
+description = "Design optimization studies of the Mu2e Cosmic Ray Veto with the mu2e-fastsim fast simulation"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = ["numpy", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+# The simulation side (mu2e-fastsim) is not on PyPI: its core (mu2efastsim) and CRV (crvfastsim) packages install
+# from subdirectories of the git repository, pinned to the commit the studies were checked against
+# (docs/README.md). Tests that need it skip when crvfastsim cannot be imported.
+fastsim = [
+    "mu2efastsim @ git+https://github.com/RobMina/mu2e-fastsim.git@3e35cb6319af1506801b7e82c0a1d32d18f9685d#subdirectory=core",
+    "crvfastsim @ git+https://github.com/RobMina/mu2e-fastsim.git@3e35cb6319af1506801b7e82c0a1d32d18f9685d#subdirectory=crv",
+]
+
+[tool.setuptools.packages.find]
+include = ["crvdesign*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "fastsim: needs mu2e-fastsim (crvfastsim); skipped when it cannot be imported",
+]
