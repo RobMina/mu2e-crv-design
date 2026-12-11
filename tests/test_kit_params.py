@@ -16,12 +16,21 @@ from crvfastsim.design import below as BL                                # noqa:
 from crvfastsim.design import fom as F                                   # noqa: E402
 from crvfastsim.design import module as M                                # noqa: E402
 from crvfastsim.design import placement as P                             # noqa: E402
+from kit_plugin import use_plugin                                        # noqa: E402
 from mu2efastsim.endpoints import parameters as PR                       # noqa: E402
+from mu2efastsim.endpoints import plugins                                # noqa: E402
 
 pytestmark = pytest.mark.fastsim
 
 CHEVRON = (0.0, 20.0, 40.0, 20.0)
 V_PATTERN = (0.0, 30.0, 30.0, 0.0)
+
+
+@pytest.fixture(autouse=True)
+def _crvdesign_plugin(monkeypatch):
+    use_plugin(monkeypatch, KT)
+    yield
+    plugins.by_task.cache_clear()
 
 
 @pytest.fixture

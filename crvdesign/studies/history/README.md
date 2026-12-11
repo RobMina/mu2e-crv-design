@@ -28,9 +28,8 @@ python -m crvdesign.studies.history.split "$CRVDESIGN_WORK/history/<job>" --sect
 python -m crvdesign.studies.history.collect "$CRVDESIGN_WORK/history" repro_results.json
 ```
 
-The offset scans themselves run the simulation's scan tool (`python -m crvfastsim.design.scan`) on the edited
-counters text, with the denominators written per point. That driver needs `crvfastsim.design.scan`, which is on
-mu2e-fastsim main (PR #376); the driver moves here next. `split.py` and `collect.py` work on its outputs.
+The offset scans themselves run the paired scan tool (`python -m crvdesign.scan`, moved here from mu2e-fastsim) on
+the edited counters text, with the denominators written per point; the driver that wraps it moves here next. `split.py` and `collect.py` work on its outputs.
 
 ## Checked against
 

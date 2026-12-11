@@ -6,7 +6,7 @@ A design is a JSON object of ``crvfastsim.design.module.Design`` keys, or a file
 nominal Run 2 geometry is used. With --placed the design is laid out and placed in the Run 2 envelope
 (``layout``/``placement``), otherwise tiled on the stock module positions. Per design: area [m2] crossed by all
 layers, one layer short, and two or more short (inside the top-sector outline), and the gap or overlap per layer
-at every boundary between sectors along z. Uses ``crvfastsim.design.tiling_plot`` of mu2e-fastsim main.
+at every boundary between sectors along z. Uses ``crvdesign.plotting.tiling``.
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def area_by_layers(count, n_layers, grid_mm=GRID_MM):
 def design_tiling(design=None, placed=False, grid_mm=GRID_MM, counters=None):
     """Areas and boundaries of one design (dict of Design keys; None = Run 2)."""
     from crvfastsim.design import module as M
-    from crvfastsim.design import tiling_plot as TP
+    from crvdesign.plotting import tiling as TP
     dg, v = TP.geometry(M.Design(**(design or {})), placed, counters=counters)
     rows, nl = TP.top_boxes(dg)
     count, _, _ = TP.layer_map(rows, nl, grid_mm)

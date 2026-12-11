@@ -9,7 +9,7 @@ These PRs are all on mu2e-fastsim main (the `fastsim` pin); the code moves here 
 
 | Code | Study | Uses (mu2e-fastsim main) |
 |---|---|---|
-| Scan wrapper of the history reproductions (`main()` around the design scan, with the counters edits) | history | `crvfastsim.design.scan`, PR #376 |
+| Scan wrapper of the history reproductions (`main()` around the design scan, with the counters edits) | history | `crvdesign.scan` (moved here) |
 | Gap-free top-plane scan driver | offset | PR #376 (its transform `plane_layers` moved) |
 | Producing the offset scan points | offset, offset_patterns | PR #376 (the readers of their outputs moved) |
 | Placement and gap census per layer-shift pattern | offset_patterns | `Design.layer_shifts`, PR #376 |

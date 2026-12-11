@@ -21,6 +21,7 @@ import pytest
 pytest.importorskip("crvfastsim.design.knobs", reason="needs mu2e-fastsim (crvfastsim): pip install -e .[fastsim]")
 
 import crvdesign                                                         # noqa: E402
+from kit_plugin import use_plugin                                        # noqa: E402
 from crvdesign.kit import task as KT                                     # noqa: E402
 from crvdesign.kit import uva as KU                                      # noqa: E402
 from crvfastsim import runconfig as RC                                   # noqa: E402
@@ -36,18 +37,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = {"FASTSIMKIT_SLURM_HOST": "slurm-host.example", "FASTSIMKIT_SLURM_ACCOUNT": "test_account",
         "FASTSIMKIT_SCRATCH": "/path/to/slurm", KT.EAF_CODE_SETTING: "/path/to/crvdesign"}
 SHA = "ab" * 32
-
-
-def use_plugin(monkeypatch, module):
-    """Make `module` the kit's crv_design plugin, as its entry point does when this package is installed (the tests
-    run from PYTHONPATH checkouts, where no entry point is registered): the plugin lookup, the task and the delegate.
-    The kit's TASKS and DELEGATES are copies, restored after the test."""
-    monkeypatch.setattr(plugins, "_entry_point_modules", lambda: [module])
-    plugins.by_task.cache_clear()
-    monkeypatch.setattr(kitmod, "TASKS", dict(kitmod.TASKS))
-    monkeypatch.setattr(kitmod, "DELEGATES", dict(kitmod.DELEGATES))
-    module.register(kitmod.TASKS, kitmod.Task, kitmod.Resources, delegates=kitmod.DELEGATES,
-                    mounted=dict(code_pin=kitmod._CODE_PIN, tables=kitmod._TABLES))
 
 
 @pytest.fixture(autouse=True)
