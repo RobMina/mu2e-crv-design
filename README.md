@@ -28,8 +28,8 @@ Install with `pip install -e ".[test]"`; add the `fastsim` extra for the simulat
 
 ## Status
 
-Being set up. The kit task and the study code move here from mu2e-fastsim and from local analysis scripts in
-steps; see the open pull requests. Results stay development numbers until the studies run from a released Mu2eBO.
+Being set up. The kit task has moved here from mu2e-fastsim (docs/kit.md); the remaining study code moves from
+mu2e-fastsim and from local analysis scripts in steps (docs/left_behind.md). Results stay development numbers until the studies run from a released Mu2eBO.
 
 ## Rules for this repository
 

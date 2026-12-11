@@ -19,9 +19,14 @@ gp = ["scikit-learn"]
 # from subdirectories of the git repository, pinned to the commit the studies were checked against
 # (docs/README.md). Tests that need it skip when crvfastsim cannot be imported.
 fastsim = [
-    "mu2efastsim @ git+https://github.com/RobMina/mu2e-fastsim.git@7d5e914a45b4d4bde665917baf1fa19f3e43385f#subdirectory=core",
-    "crvfastsim @ git+https://github.com/RobMina/mu2e-fastsim.git@7d5e914a45b4d4bde665917baf1fa19f3e43385f#subdirectory=crv",
+    "mu2efastsim @ git+https://github.com/RobMina/mu2e-fastsim.git@0c828db46e9320aaacbf38388ab68fa9a70eca32#subdirectory=core",
+    "crvfastsim @ git+https://github.com/RobMina/mu2e-fastsim.git@0c828db46e9320aaacbf38388ab68fa9a70eca32#subdirectory=crv",
 ]
+
+# The kit task crv_design (crvdesign.kit.task): mu2e-fastsim's kit finds it here (mu2efastsim.endpoints.plugins) and
+# uses it in place of the in-tree copy it still carries.
+[project.entry-points."mu2efastsim.kit_tasks"]
+crv_design = "crvdesign.kit.task"
 
 [tool.setuptools.packages.find]
 include = ["crvdesign*"]

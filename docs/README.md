@@ -9,7 +9,7 @@ rerun from one.
 ## Simulation version
 
 The studies were checked against mu2e-fastsim at commit
-[`7d5e914`](https://github.com/RobMina/mu2e-fastsim/commit/7d5e914a45b4d4bde665917baf1fa19f3e43385f) (main), the
+[`0c828db`](https://github.com/RobMina/mu2e-fastsim/commit/0c828db46e9320aaacbf38388ab68fa9a70eca32) (main), the
 pin of the `fastsim` extra in `pyproject.toml`. A study that needs a later commit says so in its README.
 
 ## Studies
@@ -22,6 +22,8 @@ pin of the `fastsim` extra in `pyproject.toml`. A study that needs a later commi
 | [missed_cosmics.md](missed_cosmics.md) | `crvdesign/studies/missed_cosmics` | where un-vetoed cosmics come from: offset peaks, miss classes, sector flux, redraw variance |
 | [granular.md](granular.md) | `crvdesign/studies/granular` | finer-segmented modules swapped into the Run 2 envelope |
 | [module.md](module.md) | `crvdesign/studies/module` | whole-CRV module designs placed in the Run 2 envelope |
+
+The optimiser's kit task `crv_design`: [kit.md](kit.md).
 
 Code that has not moved yet, and why: [left_behind.md](left_behind.md).
 
