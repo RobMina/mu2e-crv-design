@@ -29,8 +29,8 @@ python -m crvdesign.studies.offset.figures figs --scan offset_scan.tsv --arms of
 
 Scan points: `python -m crvfastsim.design.scan` with `--finder-slope-test stock --finder-arms slope:T3=-6:6 off
 --save-p-miss`, one folder per point named `o<NNN>` (clip, float64), `f32_o<NNN>`, `notch_o<NNN>`. The scan tool,
-and therefore the plane driver that wraps it, come with mu2e-fastsim PR #376. The deadtime jobs run
-`python -m crvfastsim.deadtime.fastmc --design-only` from mu2e-fastsim PR #372. This package reads their outputs.
+and therefore the plane driver that wraps it, are on mu2e-fastsim main (PR #376). The deadtime jobs run
+`python -m crvfastsim.deadtime.fastmc --design-only` (PR #372, on main). This package reads their outputs.
 Measured cost: about 0.5 core-h per scan point, 0.45 core-h per plane point, 0.44 core-h per deadtime job
 (CPU-only batch nodes).
 

@@ -19,9 +19,9 @@ python -m crvdesign.studies.offset_patterns.scans "$CRVDESIGN_WORK/offset_patter
 python -m crvdesign.studies.offset_patterns.figures figs --scans scans.json
 ```
 
-The scan points need `Design.layer_shifts` and the scan tool, both in mu2e-fastsim PR #376. The labels are
+The scan points need `Design.layer_shifts` and the scan tool, both on mu2e-fastsim main (PR #376). The labels are
 `<family><scale>`, e.g. `U9`, `Z16`, `SV12.84`, plus `run2`. The placement and gap-census driver for the patterns
-needs the same PR and moves here when it merges. Measured cost: 8 scan jobs, about 81 core-h for 30 designs on
+moves here next (`docs/left_behind.md`). Measured cost: 8 scan jobs, about 81 core-h for 30 designs on
 885k muons.
 
 ## Checked against

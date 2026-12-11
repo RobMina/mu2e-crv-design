@@ -22,13 +22,13 @@ python -m crvdesign.studies.granular.figures figs --rank rank_summary.json --box
 
 The inputs are summary files; their formats are in the `figures.py` docstring. They come from:
 - the swap model of mu2e-fastsim (`crvfastsim.design.swap`: module ranking, greedy order, gain curves, module
-  boxes), which is in PR #369 and not on main yet;
+  boxes; PR #369, on main);
 - the per-design deadtime MC (`crvfastsim.deadtime.fastmc`, PR #372, with module swaps from PR #387);
 - the evaluated designs of the optimisation studies (one row per design: knobs, inefficiency, cost, light-yield
   margin), exported from the optimiser's leaderboards.
 
-The drivers that produce them (the swap scoring jobs, the optimisation studies, the deadtime jobs) wait for those
-PRs; see `docs/granular.md`.
+The swap scoring and deadtime job drivers move here next; the optimisation studies' drivers wait for a released
+Mu2eBO. See `docs/left_behind.md`.
 
 ## Checked against
 
