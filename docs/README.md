@@ -23,6 +23,8 @@ pin of the `fastsim` extra in `pyproject.toml`. A study that needs a later commi
 | [granular.md](granular.md) | `crvdesign/studies/granular` | finer-segmented modules swapped into the Run 2 envelope |
 | [module.md](module.md) | `crvdesign/studies/module` | whole-CRV module designs placed in the Run 2 envelope |
 
+The optimiser's kit task `crv_design`: [kit.md](kit.md).
+
 Code that has not moved yet, and why: [left_behind.md](left_behind.md).
 
 ## Install and test

@@ -11,6 +11,10 @@ from __future__ import annotations
 
 __version__ = "0.1.0"
 
+# The mu2e-fastsim commit this package is checked against: the pin of the ``fastsim`` extra in pyproject.toml (a test
+# keeps the two equal) and the default code ref of the kit task's mu2e-fastsim snapshot (crvdesign.kit.uva).
+FASTSIM_COMMIT = "359aa0306adef373db2ad2f8656e9c35456721c7"
+
 
 def have_crvfastsim() -> bool:
     """True when the simulation side (crvfastsim from mu2e-fastsim) can be imported."""

@@ -39,7 +39,7 @@ These PRs are all on mu2e-fastsim main (the `fastsim` pin); the code moves here 
 | Code | Why |
 |---|---|
 | Engine and launch scripts of the offset, offset-pattern, granular and module campaigns | need the optimiser's study specs, which are not public; they move when the studies run from a released Mu2eBO |
-| The kit task (`kit_task.py`, its batch launcher, the objective half of `fom.py`) | moves in a later step |
+| The design scorer `fom.py` (inefficiency and cost terms) | part of the simulation; the kit task that calls it moved ([kit.md](kit.md)) |
 | Leaderboard exporters (to `pareto_<family>.json`, `knobs.tsv` / `allk.tsv`) | tied to the optimiser's output; the formats this repository reads are documented in the readers |
 
 ## Superseded or deck-only
