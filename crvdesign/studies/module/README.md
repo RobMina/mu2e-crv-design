@@ -29,8 +29,8 @@ The full-simulation checks (`checks.json`) come from Geant4 + Offline reconstruc
 
 ## Checked against
 
-- `tiling.py`: mu2e-fastsim main `3e35cb6` (`design.tiling_plot.geometry`, `top_boxes`, `layer_map`,
-  `boundaries`; `design.module.Design`).
+- `tiling.py`: `crvdesign.plotting.tiling` (`geometry`, `top_boxes`, `layer_map`, `boundaries`; moved from
+  mu2e-fastsim's `design.tiling_plot` at `3e35cb6`) and mu2e-fastsim's `design.module.Design`.
 - `board.py`: the table format of the placed all-k scoring.
 - `figures.py`: reproduces the study's cross-sections and stock-check figures from the same inputs.
 

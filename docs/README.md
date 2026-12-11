@@ -9,7 +9,7 @@ rerun from one.
 ## Simulation version
 
 The studies were checked against mu2e-fastsim at commit
-[`0c828db`](https://github.com/RobMina/mu2e-fastsim/commit/0c828db46e9320aaacbf38388ab68fa9a70eca32) (main), the
+[`02cdcde`](https://github.com/RobMina/mu2e-fastsim/commit/02cdcde198cb3bca21f9b6c1b38d5276818fa34a) (main), the
 pin of the `fastsim` extra in `pyproject.toml`. A study that needs a later commit says so in its README.
 
 ## Studies

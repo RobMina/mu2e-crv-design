@@ -1,8 +1,7 @@
 """fastsimkit task crv_design (crvdesign.kit.task / uva, moved from mu2e-fastsim's crvfastsim.design.kit_task /
 kit_uva): registration through the kit's plugin entry point, parameter domain, the rendered CPU job body (tables to
-tmpfs, pinned sample, two pinned code snapshots, no GPU) and the results contract, on a fake Slurm site; the EAF body
-with its crvdesign checkout pin; and the bodies agree with the in-tree copy's but for the code they run. No Mu2e
-inputs."""
+tmpfs, pinned sample, two pinned code snapshots, no GPU) and the results contract, on a fake Slurm site; and the EAF
+body with its crvdesign checkout pin. No Mu2e inputs."""
 import dataclasses
 import hashlib
 import io
@@ -21,6 +20,7 @@ import pytest
 pytest.importorskip("crvfastsim.design.knobs", reason="needs mu2e-fastsim (crvfastsim): pip install -e .[fastsim]")
 
 import crvdesign                                                         # noqa: E402
+from kit_plugin import use_plugin                                        # noqa: E402
 from crvdesign.kit import task as KT                                     # noqa: E402
 from crvdesign.kit import uva as KU                                      # noqa: E402
 from crvfastsim import runconfig as RC                                   # noqa: E402
@@ -36,18 +36,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = {"FASTSIMKIT_SLURM_HOST": "slurm-host.example", "FASTSIMKIT_SLURM_ACCOUNT": "test_account",
         "FASTSIMKIT_SCRATCH": "/path/to/slurm", KT.EAF_CODE_SETTING: "/path/to/crvdesign"}
 SHA = "ab" * 32
-
-
-def use_plugin(monkeypatch, module):
-    """Make `module` the kit's crv_design plugin, as its entry point does when this package is installed (the tests
-    run from PYTHONPATH checkouts, where no entry point is registered): the plugin lookup, the task and the delegate.
-    The kit's TASKS and DELEGATES are copies, restored after the test."""
-    monkeypatch.setattr(plugins, "_entry_point_modules", lambda: [module])
-    plugins.by_task.cache_clear()
-    monkeypatch.setattr(kitmod, "TASKS", dict(kitmod.TASKS))
-    monkeypatch.setattr(kitmod, "DELEGATES", dict(kitmod.DELEGATES))
-    module.register(kitmod.TASKS, kitmod.Task, kitmod.Resources, delegates=kitmod.DELEGATES,
-                    mounted=dict(code_pin=kitmod._CODE_PIN, tables=kitmod._TABLES))
 
 
 @pytest.fixture(autouse=True)
@@ -618,8 +606,8 @@ def test_deadtime_calibration_refused_with_a_module_swap():
 
 
 def test_crv_design_is_this_package_s_kit_plugin():
-    """With this package's plugin found (its entry point), the kit uses it for crv_design in place of the in-tree copy,
-    with the same three kit flags."""
+    """With this package's plugin found (its entry point), the kit uses it for crv_design, with its three kit
+    flags."""
     assert plugins.for_task("crv_design") is KT and kitmod.DELEGATES["crv_design"] is KU.Delegate
     assert {"crv_design"} <= kitmod.TABLE_TASKS & kitmod.DELEGATED_ONLY & kitmod.MOUNTED_BODIES
     assert KT.KIT_FLAGS == {"crv_design": ("tables", "delegated_only", "mounted_body")}
@@ -691,48 +679,3 @@ def test_eaf_run_shim_runs_the_package_from_its_checkout(tmp_path):
                        capture_output=True, cwd=tmp_path)
     assert r.returncode == 0, r.stderr.decode()
     assert r.stdout.decode().split() == ["ran", "run", "--out", "x"]
-
-
-def _normalise(body):
-    """A crvdesign body with the code it runs spelled as the in-tree copy's (one snapshot, the in-tree module)."""
-    return (body.replace("; CDC=/path/to/slurm/crvdesign_code_kit/snap", "").replace("$CDC:", "")
-            .replace(' -B "$CDC"', "").replace("crvdesign.kit.task", "crvfastsim.design.kit_task"))
-
-
-CASES = {"plain": P, "triangle": TRI, "rect_native": RECT, "swap": SWAP, "swap_triangle": SWAP_TRI,
-         "calibrated": {**P, "deadtime_calibration": "stock_v1"}}
-
-
-@pytest.mark.parametrize("case", sorted(CASES))
-def test_uva_bodies_match_the_in_tree_copy(tmp_path, monkeypatch, case):
-    """The moved task renders the in-tree task's Slurm body, but for the crvdesign snapshot it adds and the module it
-    runs: same parameters, pins, tables, resources and manifest inputs."""
-    intree = pytest.importorskip("crvfastsim.design.kit_task")
-    intree_uva = pytest.importorskip("crvfastsim.design.kit_uva")
-    q = CASES[case]
-    site, ep, kit = make(tmp_path / "moved", per_path=True)
-    kit.submit("m", q, [], [])
-    moved, moved_rec = site.body, json.loads((kit.out_root.parent / "crv_design" / "m.json").read_text())
-    use_plugin(monkeypatch, intree)
-    monkeypatch.setattr(intree_uva, "prepare_code", lambda ep, base, ref: {"path": base + "/snap", "ref": ref})
-    monkeypatch.setattr(intree_uva, "resolve_image", KU.resolve_image)
-    monkeypatch.setattr(intree_uva, "runtime_prefix", KU.runtime_prefix)    # the fake prefix (_site)
-    site, ep, kit = make(tmp_path / "intree", per_path=True)
-    kit.submit("m", q, [], [])
-    ref, ref_rec = site.body, json.loads((kit.out_root.parent / "crv_design" / "m.json").read_text())
-    def strip(body):                                  # the fake runtime prefix: the manifests differ by code_extra
-        return "\n".join(ln for ln in body.splitlines() if "artifact-manifest.json" not in ln)
-    assert _normalise(strip(moved)) == strip(ref)
-    assert moved_rec["resources"] == ref_rec["resources"]
-    assert moved_rec["manifest"]["inputs"] == ref_rec["manifest"]["inputs"]
-    assert moved_rec["manifest"]["resolved_params"] == ref_rec["manifest"]["resolved_params"]
-
-
-def test_eaf_body_matches_the_in_tree_copy(monkeypatch):
-    """The EAF body is the in-tree one plus the crvdesign pin and the run shim."""
-    intree = pytest.importorskip("crvfastsim.design.kit_task")
-    moved = KT.mounted_body("@pin@", "@tables@", "/path/to/crvdesign")
-    ref = intree.mounted_body("@pin@", "@tables@")
-    moved = moved.replace(KT.crvdesign_pin("/path/to/crvdesign"), "").replace(
-        KT.EAF_RUN, "T python -m crvfastsim.design.kit_task run ")
-    assert moved == ref

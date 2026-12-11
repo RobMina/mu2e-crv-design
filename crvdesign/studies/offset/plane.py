@@ -7,7 +7,7 @@ gaps between counters (``crs.gapSmall`` inside a di-counter, ``crs.gapLarge`` be
 covers at least its placed extent. Each new counter copies sector, module, segment, depth, position along the length
 and half lengths from the nearest placed counter; counters are renumbered per (sector, layer) along the width. Every
 other sector and the absorbers are left as placed. The scan runs this on the scored build only (the gap census still
-sees the placed geometry); that driver wraps ``crvfastsim.design.scan`` (mu2e-fastsim main) and moves here next.
+sees the placed geometry); that driver wraps ``crvdesign.scan`` and moves here next.
 
 :func:`plane_table` compares the plane scan with the placed scan on the same muons (numpy only):
 

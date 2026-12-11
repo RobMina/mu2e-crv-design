@@ -15,9 +15,9 @@ optics, placement, the design scorer `fom`, the knob parsers `knobs`) stays in c
 crv_design = "crvdesign.kit.task"
 ```
 
-With this package installed next to mu2e-fastsim, the kit (`mu2efastsim.endpoints.plugins`) takes `crv_design` from
-here and ignores the in-tree copy mu2e-fastsim still carries; nothing else changes for the optimiser (same task name,
-parameters, metrics and routes). The in-tree copy is deleted in a later mu2e-fastsim pull request.
+With this package installed next to mu2e-fastsim, the kit (`mu2efastsim.endpoints.plugins`) registers `crv_design`
+from here: the same task name, parameters, metrics and routes as the copy mu2e-fastsim carried until its #423. Without
+this package, the kit has no `crv_design` task.
 
 ## Routes
 
@@ -39,5 +39,7 @@ named by `FASTSIMKIT_EAF_CRVDESIGN_CODE` (this package). Each must be a clean gi
 
 ## Tests
 
-`tests/test_kit.py` (registration, parameter domain, the Slurm and EAF bodies on a fake site, and the bodies
-compared with the in-tree copy's while it exists) and `tests/test_scan.py` are marked `fastsim`.
+`tests/test_kit.py` (registration, parameter domain, the Slurm and EAF bodies on a fake site), `tests/test_kit_params.py`
+(the kit params and metrics of the design features), `tests/test_scan.py` and `tests/test_tiling.py` are marked
+`fastsim`. Before the in-tree copy was deleted, the moved task's Slurm and EAF bodies were checked to equal the in-tree
+ones but for the code they run (mu2e-crv-design #12).

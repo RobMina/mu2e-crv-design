@@ -1,7 +1,7 @@
 """fastsimkit task `crv_design`: one CRV module design point (crvfastsim.design, W9) on one CPU node.
 
 Moved from mu2e-fastsim (crv/crvfastsim/design/kit_task.py) and registered with the kit through its task-plugin entry
-point (``mu2efastsim.kit_tasks``, mu2efastsim.endpoints.plugins), which replaces the in-tree copy while both exist.
+point (``mu2efastsim.kit_tasks``, mu2efastsim.endpoints.plugins).
 The simulation it scores with (module, optics, fom, veto, placement, swap, deadtime) stays in crvfastsim; the job runs
 this package from its own checkout next to the mu2e-fastsim one (UVA: two code snapshots, crvdesign.kit.uva; EAF: the
 shared checkouts $M2FS_CODE and EAF_CODE_SETTING, each pinned to a clean commit).
