@@ -13,6 +13,7 @@ repository; their parameters go in through the command-line options below.
 | `toy_sample.py` | cos^n-zenith toy muons on the top sector, the stand-in for the earlier generators (float32 or float64) | start plane only |
 | `vertical_geometry.py` | vertical lines through the top sector, pure geometry: fraction failing 3 of 4 layers against the offset, coating dead or live | yes |
 | `ly_calib.py` | the model's PE per cm at 1 m from the read-out end at pe_scale 1; the pe_scale that reproduces a quoted yield Y is Y / pe_per_cm | yes, + lookup tables |
+| `scan.py` | the reproduction scan: the scan tool on the edited counters text, a sector standing alone (`--only-sectors`), the per-crossing denominators | yes |
 | `split.py` | upstream / downstream split of a scan job from its per-muon files | no |
 | `collect.py` | one results file of curves (inefficiency against offset) from the jobs' summary files | no |
 
@@ -28,8 +29,14 @@ python -m crvdesign.studies.history.split "$CRVDESIGN_WORK/history/<job>" --sect
 python -m crvdesign.studies.history.collect "$CRVDESIGN_WORK/history" repro_results.json
 ```
 
-The offset scans themselves run the paired scan tool (`python -m crvdesign.scan`, moved here from mu2e-fastsim) on
-the edited counters text, with the denominators written per point; the driver that wraps it moves here next. `split.py` and `collect.py` work on its outputs.
+The offset scans themselves run `scan.py`: the paired scan tool (`crvdesign.scan`) on the edited counters text,
+with the denominators written per point, e.g.
+
+```bash
+python -m crvdesign.studies.history.scan --gap-modules 5.0 --only-sectors T4 --bar-width 50 --denominators -- \
+    --out "$CRVDESIGN_WORK/history/<job>" --muons toy.npz --lookup-dir "$CRVFS_LOOKUP_DIR" --dtype float64 ... \
+    --designs offsets.json --refs a000 --save-p-miss
+``` `split.py` and `collect.py` work on its outputs.
 
 ## Checked against
 
