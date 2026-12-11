@@ -67,6 +67,6 @@ inefficiency; deadtime, cost and light yield identical.
 
 ## Not in this repository yet
 
-- The swap model and its scoring (mu2e-fastsim PR #369), the drivers of the optimisation studies, and the per-design
-  deadtime MC with swaps (PRs #372, #387): the drivers move once those are on mu2e-fastsim main and the studies run
-  from a released Mu2eBO.
+- The swap model and its scoring (mu2e-fastsim PR #369) and the per-design deadtime MC with swaps (PRs #372, #387)
+  are on mu2e-fastsim main; the swap scoring and deadtime job drivers move here next (`docs/left_behind.md`). The
+  drivers of the optimisation studies move when the studies run from a released Mu2eBO.

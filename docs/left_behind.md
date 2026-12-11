@@ -3,9 +3,11 @@
 The studies' code was copied from development work areas into this repository. What stayed behind falls in four
 groups. Each moves, or is replaced, when its reason goes away.
 
-## Waits for an open mu2e-fastsim pull request
+## Ready to move: its mu2e-fastsim pull request is merged
 
-| Code | Study | Needs |
+These PRs are all on mu2e-fastsim main (the `fastsim` pin); the code moves here in the next steps.
+
+| Code | Study | Uses (mu2e-fastsim main) |
 |---|---|---|
 | Scan wrapper of the history reproductions (`main()` around the design scan, with the counters edits) | history | `crvfastsim.design.scan`, PR #376 |
 | Gap-free top-plane scan driver | offset | PR #376 (its transform `plane_layers` moved) |
