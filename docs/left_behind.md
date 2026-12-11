@@ -1,23 +1,17 @@
 # Code not moved yet
 
 The studies' code was copied from development work areas into this repository. What stayed behind falls in four
-groups. Each moves, or is replaced, when its reason goes away.
+groups. Each moves, or is replaced, when its reason goes away. The study drivers that needed only mu2e-fastsim main
+have moved: the history reproduction scan, the gap-free plane scan, the chain-end distances, and `batch/study.sbatch`
+for scan jobs.
 
-## Ready to move: its mu2e-fastsim pull request is merged
+## Simulation validation: belongs with mu2e-fastsim
 
-These PRs are all on mu2e-fastsim main (the `fastsim` pin); the code moves here in the next steps.
-
-| Code | Study | Uses (mu2e-fastsim main) |
+| Code | Study | Why |
 |---|---|---|
-| Scan wrapper of the history reproductions (`main()` around the design scan, with the counters edits) | history | `crvdesign.scan` (moved here) |
-| Gap-free top-plane scan driver | offset | PR #376 (its transform `plane_layers` moved) |
-| Producing the offset scan points | offset, offset_patterns | PR #376 (the readers of their outputs moved) |
-| Placement and gap census per layer-shift pattern | offset_patterns | `Design.layer_shifts`, PR #376 |
-| Distance of crossings to counter and chain ends on layer-shift designs | offset_patterns | PR #376 |
-| Producing the per-design deadtime jobs | offset, granular | `crvfastsim.deadtime.fastmc`, PR #372; module swaps in it, PR #387 |
-| Swap model: ranking, greedy set, gain curves, module boxes, scoring jobs | granular | `crvfastsim.design.swap`, PR #369 (material model PRs #381, #383) |
-| Below-plane scattering validation and benchmarks | (missed_cosmics, module) | PR #388 |
-| Deadtime-model figures (fast MC against the stock simulation, windows, speed) | (deadtime) | PRs #372, #378; a simulation-validation question that belongs with mu2e-fastsim |
+| Below-plane scattering validation and benchmarks | (missed_cosmics, module) | checks of the simulation (PR #388) against Geant4 and its speed, not design studies |
+| Deadtime-model figures (fast MC against the stock simulation, windows, speed) | (deadtime) | checks of the deadtime model (PRs #372, #378) |
+| Slurm drivers of the swap model (ranking, greedy set, gain curves, scoring jobs) | granular | run `python -m crvfastsim.design.swap` (PR #369), which holds the ranking and greedy set; site-specific job lists; `batch/study.sbatch` runs the same commands |
 
 ## Needs private data or the full Mu2e simulation
 
@@ -38,7 +32,7 @@ These PRs are all on mu2e-fastsim main (the `fastsim` pin); the code moves here 
 
 | Code | Why |
 |---|---|
-| Engine and launch scripts of the offset, offset-pattern, granular and module campaigns | need the optimiser's study specs, which are not public; they move when the studies run from a released Mu2eBO |
+| Engine and launch scripts of the offset, offset-pattern, granular and module campaigns, including the uniform-offset scan points and the per-design deadtime chains of the granular study | need the optimiser's study specs, which are not public; they move when the studies run from a released Mu2eBO |
 | The design scorer `fom.py` (inefficiency and cost terms) | part of the simulation; the kit task that calls it moved ([kit.md](kit.md)) |
 | Leaderboard exporters (to `pareto_<family>.json`, `knobs.tsv` / `allk.tsv`) | tied to the optimiser's output; the formats this repository reads are documented in the readers |
 
