@@ -13,7 +13,7 @@ __version__ = "0.1.0"
 
 # The mu2e-fastsim commit this package is checked against: the pin of the ``fastsim`` extra in pyproject.toml (a test
 # keeps the two equal) and the default code ref of the kit task's mu2e-fastsim snapshot (crvdesign.kit.uva).
-FASTSIM_COMMIT = "02cdcde198cb3bca21f9b6c1b38d5276818fa34a"
+FASTSIM_COMMIT = "a7f9855ff5525834d0a098296e13bbeeedddf4f7"
 
 
 def have_crvfastsim() -> bool:
