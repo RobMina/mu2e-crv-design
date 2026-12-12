@@ -12,9 +12,14 @@ The package is tested against mu2e-fastsim at commit
 [`95dd749`](https://github.com/RobMina/mu2e-fastsim/commit/95dd7490a9f1b234bac9f432e61eb68538b1314b) (main), the
 pin of the `fastsim` extra in `pyproject.toml`. The study numbers in these pages were produced at
 [`02cdcde`](https://github.com/RobMina/mu2e-fastsim/commit/02cdcde198cb3bca21f9b6c1b38d5276818fa34a) unless a page
-says otherwise. Two changes since then matter for the studies: with the below-plane scattering on, a notched design
-(`offset_ends="notch"`) now has the cut-back shielding removed from the below-plane world too, and the below-plane
-replica caches are keyed differently, so caches made at `02cdcde` are rebuilt rather than reused.
+says otherwise. Changes since then that touch the below-plane material (`below`, none of the published studies'
+numbers):
+
+- With scattered replicas on, a notched design (`offset_ends="notch"`) has the cut-back shielding removed from the
+  below-plane world too. Notch with the material on straight lines (`below_replicas` 0) is refused.
+- The replicas are built on the device when one is present (`below.config(..., backend="auto")`), with their own
+  random streams: a GPU run agrees with a CPU run statistically, not draw for draw.
+- The below-plane world and replica caches are keyed differently, so caches made at `02cdcde` are rebuilt.
 
 ## Studies
 

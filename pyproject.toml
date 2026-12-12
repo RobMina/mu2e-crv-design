@@ -16,8 +16,8 @@ test = ["pytest"]
 # Gaussian-process density of the Pareto plots (crvdesign.plotting.gp).
 gp = ["scikit-learn"]
 # The simulation side (mu2e-fastsim) is not on PyPI: its core (mu2efastsim) and CRV (crvfastsim) packages install
-# from subdirectories of the git repository, pinned to the commit the studies were checked against
-# (docs/README.md). Tests that need it skip when crvfastsim cannot be imported.
+# from subdirectories of the git repository, pinned to the commit this package is tested against (docs/README.md says
+# which commit the study numbers come from). Tests that need it skip when crvfastsim cannot be imported.
 fastsim = [
     "mu2efastsim @ git+https://github.com/RobMina/mu2e-fastsim.git@95dd7490a9f1b234bac9f432e61eb68538b1314b#subdirectory=core",
     "crvfastsim @ git+https://github.com/RobMina/mu2e-fastsim.git@95dd7490a9f1b234bac9f432e61eb68538b1314b#subdirectory=crv",

@@ -118,6 +118,9 @@ def validate(params: Dict[str, Any]) -> Dict[str, Any]:
         raise ValueError(f"crv_design: deadtime_rung must be one of {kit_task.DEADTIME_RUNGS}")
     if p["below"] not in ("",) + tuple(kit_task.BELOW_GDML):
         raise ValueError(f"crv_design: below must be one of {sorted(kit_task.BELOW_GDML)} or empty")
+    if p["below"] and p["place_policy"] and p["place_offset_ends"] == "notch" and not kit_task.below_replicas_on(p):
+        raise ValueError("crv_design: place_offset_ends notch with below needs below_replicas > 0; the material on "
+                         "the straight lines (below_replicas 0) does not cut the shielding the notch cuts back")
     kit_task.check_swap(p)
     if p["swap_modules"] and p["deadtime_calibration"]:
         raise ValueError("crv_design: deadtime_calibration scores a design, not a module swap; leave it empty with "
