@@ -8,9 +8,13 @@ rerun from one.
 
 ## Simulation version
 
-The studies were checked against mu2e-fastsim at commit
-[`02cdcde`](https://github.com/RobMina/mu2e-fastsim/commit/02cdcde198cb3bca21f9b6c1b38d5276818fa34a) (main), the
-pin of the `fastsim` extra in `pyproject.toml`. A study that needs a later commit says so in its README.
+The package is tested against mu2e-fastsim at commit
+[`95dd749`](https://github.com/RobMina/mu2e-fastsim/commit/95dd7490a9f1b234bac9f432e61eb68538b1314b) (main), the
+pin of the `fastsim` extra in `pyproject.toml`. The study numbers in these pages were produced at
+[`02cdcde`](https://github.com/RobMina/mu2e-fastsim/commit/02cdcde198cb3bca21f9b6c1b38d5276818fa34a) unless a page
+says otherwise. Two changes since then matter for the studies: with the below-plane scattering on, a notched design
+(`offset_ends="notch"`) now has the cut-back shielding removed from the below-plane world too, and the below-plane
+replica caches are keyed differently, so caches made at `02cdcde` are rebuilt rather than reused.
 
 ## Studies
 
