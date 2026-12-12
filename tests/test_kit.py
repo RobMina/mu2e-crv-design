@@ -424,6 +424,7 @@ def test_below_replicas_resources():
     assert KT.BELOW_BLOCK == F.BLOCK_MUONS
     base = KU.CrvDesignJob.resources(KU.validate({**P}))
     assert KU.CrvDesignJob.resources(KU.validate({**P, "below": "run2_v10", "below_replicas": 0})) == base
+
     dev = {**P, "below": "run2_v10", "sample": "run2_ce_entry_dev10m_v1"}
     for n, gb, minutes in ((30000, 6.7, 10.6), (120000, 8.8, 50.5)):            # measured cold jobs
         r = KU.CrvDesignJob.resources(KU.validate({**dev, "max_muons": n}))
@@ -441,6 +442,17 @@ def test_below_replicas_resources():
     t = KU.CrvDesignJob.resources(KU.validate({**TRI, "below": "run2_v10", "sample": "run2_ce_entry_dev10m_v1",
                                                "max_muons": 30000}))
     assert t.mem_gb >= math.ceil(1.5 * (1.5 + 9.0 + 0.75)) and t.minutes == math.ceil(1.5 * 2 * 50 * 30000 / 60000 + 5)
+
+
+def test_notch_with_below_needs_replicas():
+    """A notched design cuts shielding out of the below-plane world only in replica mode: with below_replicas 0 the
+    point is refused when its params are checked, not inside the job; replicas, clip and no below are accepted."""
+    n = {**P, "place_policy": "first", "place_offset_ends": "notch"}
+    with pytest.raises(ValueError, match="below_replicas"):
+        KU.validate({**n, "below": "run2_v10", "below_replicas": 0})
+    assert KU.validate({**n, "below": "run2_v10"})["below_replicas"] == 16
+    assert KU.validate({**n, "place_offset_ends": "clip", "below": "run2_v10", "below_replicas": 0})["below"]
+    assert KU.validate(n)["below"] == ""
 
 
 def test_sample_tables_agree():
